@@ -17,6 +17,9 @@
 - Preview the built site with `npm run preview`.
 - Format files with `npm run format` and verify formatting with `npm run format:check`.
 - There are no test or ESLint scripts. Follow the Prettier configuration in [.prettierrc](.prettierrc).
+- `@astrojs/check` is intentionally held at `^0.9.10` with an npm `overrides` pin of `@astrojs/language-server` to `2.16.16`: the newer WASM-based `@astrojs/astro2tsx` (pulled in by `@astrojs/check` 0.9.12+) fails silently on Windows. Revisit when upstream fixes it.
+- TypeScript is capped at v6 because `@astrojs/check` peer-depends on `^5.0.0 || ^6.0.0`; v7 is not supported yet.
+- On Windows with `core.autocrlf=true`, prettier's default LF line endings cause phantom "modified" files and local `format:check` failures; content diffs are empty and CI is unaffected. Do not reformat files to "fix" this.
 
 ## Editing Rules
 
@@ -25,10 +28,10 @@
 - Sections depend on `src/scripts/interactions.ts` to receive the `visible` class. Ensure content remains usable if client-side enhancement is unavailable, and keep print output working.
 - Do not edit generated `.astro/` or `dist/` output.
 - Keep unrelated user changes intact when working in a dirty tree.
-- Do not create branches, commit, or push unless the user explicitly asks.
+- Do not commit or push unless the user explicitly asks. When asked, create a branch, push it, and open a pull request targeting `main` — the repository ruleset requires PRs and direct pushes to `main` are not allowed.
 
 ## CI and Deployment
 
 - Pull requests targeting `main` run the build in [.github/workflows/pr-build.yml](.github/workflows/pr-build.yml).
-- Pushes to `main` and manual dispatch deploy `dist/` through [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+- Merges to `main` (via pull request) and manual dispatch deploy `dist/` through [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 - See [README.md](README.md) for project context and user-facing setup details.

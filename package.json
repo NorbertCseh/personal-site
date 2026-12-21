@@ -12,9 +12,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "astro": "7.3.1",
-    "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^0.14.1",
-    "typescript": "^5.9.3"
+    "astro": "7.5.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
   }
 }

@@ -16,9 +16,15 @@ export type SkillGroup = {
   skills: string;
 };
 
+export type Education = {
+  degree: string;
+  institution: string;
+  period: string;
+};
+
 export const resume = {
   name: 'Norbert István Cseh',
-  title: 'Senior Software development engineer in Test at GoTo',
+  title: 'Senior Software Development Engineer in Test (SDET)',
   image: {
     src: '/profile.webp',
     alt: 'Norbert István Cseh',
@@ -47,21 +53,23 @@ export const resume = {
       id: 'about',
       title: 'About Me',
       content:
-        'Senior SDET with 7+ years of experience breaking software on purpose — and building the frameworks that make that repeatable. I specialize in TypeScript-based test automation with Playwright and WebdriverIO, integrated into CI/CD pipelines, and I led the framework migration that eliminated our oldest, most fragile dependencies. I use AI tooling daily for test authoring, code generation, and documentation.',
+        'Senior SDET with 8+ years of experience breaking software on purpose, and building the frameworks that make it repeatable. I specialize in TypeScript-based test automation with Playwright and WebdriverIO, integrated into CI/CD pipelines, and I led the framework migration that eliminated our oldest, most fragile dependencies. I use AI tooling daily for test authoring, code generation, and documentation, and I have brought those workflows to my whole team. I mentor colleagues and act as the go-to owner of the automation framework, with a track record of making testing faster, more stable, and easier to maintain.',
     },
     experience: {
       id: 'experience',
       title: 'Experience',
       entries: [
         {
-          role: 'Senior Software Developer Engineer in Test',
+          role: 'Senior Software Development Engineer in Test',
           company: 'GoTo (formerly LogMeIn)',
           period: 'Jan 2021 – Present',
           highlights: [
             'Develop and maintain automated web and API test suites in TypeScript, integrated into GitHub Actions CI/CD pipelines with cross-browser execution via BrowserStack',
             'Built a dedicated Playwright-based API automation repository for the core product, complementing the existing UI automation suite',
-            'Led the migration of the UI automation framework from WebdriverIO v7 to v9, significantly reducing maintenance overhead by eliminating outdated dependencies',
-            'Mentored new colleagues joining the team and act as the go-to contact for the automation framework, supporting internal customers',
+            'Led the migration of the UI automation framework from WebdriverIO v7 to v9, eliminating outdated, fragile dependencies and significantly reducing maintenance overhead',
+            'Reduced the flaky test rate and shortened the average CI pipeline runtime through continuous stabilization and optimization work',
+            'Introduced AI-assisted test authoring workflows across the team, speeding up test creation and documentation',
+            'Mentor new colleagues joining the team and act as the go-to contact for the automation framework, supporting internal customers',
             'Manage test cases and traceability in TestRail; track defects and sprint work in Jira',
           ],
         },
@@ -102,9 +110,21 @@ export const resume = {
         {
           name: 'AI',
           skills:
-            'AI-assisted test development, code generation, technical documentation',
+            'AI-assisted test development, agentic workflows, code generation, technical documentation',
         },
       ] satisfies SkillGroup[],
+    },
+    education: {
+      id: 'education',
+      title: 'Education',
+      entries: [
+        {
+          degree:
+            'BProf in Computer Science Operational Engineering (BSc equivalent)',
+          institution: 'Kodolányi János University',
+          period: '2026 – 2029 (expected)',
+        },
+      ] satisfies Education[],
     },
   },
 } as const;

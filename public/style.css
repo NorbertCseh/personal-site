@@ -20,10 +20,11 @@
   --text-secondary: #555555;
   --text-muted: #666666;
   --primary-color: #667eea;
+  --primary-color-text: #566eda;
   --secondary-color: #764ba2;
   --border-color: #e0e0e0;
   --shadow-color: rgba(0, 0, 0, 0.1);
-  --header-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --header-gradient: linear-gradient(135deg, #566eda 0%, #764ba2 100%);
 }
 
 [data-theme='dark'] {
@@ -33,6 +34,7 @@
   --text-secondary: #b0b0b0;
   --text-muted: #888888;
   --primary-color: #bb86fc;
+  --primary-color-text: #bb86fc;
   --secondary-color: #03dac6;
   --border-color: #333333;
   --shadow-color: rgba(0, 0, 0, 0.5);
@@ -107,7 +109,7 @@ body {
 
 .theme-toggle,
 .print-button {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.15);
   border: none;
   border-radius: 50%;
   width: 40px;
@@ -124,8 +126,18 @@ body {
 
 .theme-toggle:hover,
 .print-button:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.25);
   transform: scale(1.1);
+}
+
+[data-theme='dark'] .theme-toggle,
+[data-theme='dark'] .print-button {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='dark'] .theme-toggle:hover,
+[data-theme='dark'] .print-button:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .theme-toggle svg,
@@ -184,16 +196,15 @@ body {
 
 .contact-info a {
   color: white;
-  text-decoration: none;
-  transition: opacity 0.3s;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact-info a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.contact-info span {
+.contact-separator {
   opacity: 0.7;
 }
 
@@ -286,7 +297,7 @@ body {
 
 .skill-category h3 {
   font-size: 16px;
-  color: var(--primary-color);
+  color: var(--primary-color-text);
   margin-bottom: 8px;
 }
 
@@ -328,11 +339,12 @@ body {
 
 .site-footer a {
   color: var(--text-muted);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .site-footer a:hover {
-  color: var(--primary-color);
+  color: var(--primary-color-text);
   text-decoration: underline;
 }
 

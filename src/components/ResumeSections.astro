@@ -8,13 +8,21 @@ interface Props {
 const { resume } = Astro.props;
 ---
 
-<section class="cv-section" id={resume.sections.about.id}>
-  <h2>{resume.sections.about.title}</h2>
+<section
+  class="cv-section"
+  id={resume.sections.about.id}
+  aria-labelledby="about-heading"
+>
+  <h2 id="about-heading">{resume.sections.about.title}</h2>
   <p>{resume.sections.about.content}</p>
 </section>
 
-<section class="cv-section" id={resume.sections.experience.id}>
-  <h2>{resume.sections.experience.title}</h2>
+<section
+  class="cv-section"
+  id={resume.sections.experience.id}
+  aria-labelledby="experience-heading"
+>
+  <h2 id="experience-heading">{resume.sections.experience.title}</h2>
   {resume.sections.experience.entries.map((experience) => (
     <article class="experience-item">
       <h3>{experience.role}</h3>
@@ -30,8 +38,12 @@ const { resume } = Astro.props;
   ))}
 </section>
 
-<section class="cv-section" id={resume.sections.skills.id}>
-  <h2>{resume.sections.skills.title}</h2>
+<section
+  class="cv-section"
+  id={resume.sections.skills.id}
+  aria-labelledby="skills-heading"
+>
+  <h2 id="skills-heading">{resume.sections.skills.title}</h2>
   <div class="skills-grid">
     {resume.sections.skills.groups.map((group) => (
       <div class="skill-category">
@@ -42,8 +54,12 @@ const { resume } = Astro.props;
   </div>
 </section>
 
-<section class="cv-section" id={resume.sections.education.id}>
-  <h2>{resume.sections.education.title}</h2>
+<section
+  class="cv-section"
+  id={resume.sections.education.id}
+  aria-labelledby="education-heading"
+>
+  <h2 id="education-heading">{resume.sections.education.title}</h2>
   {resume.sections.education.entries.map((entry) => (
     <article class="experience-item">
       <h3>{entry.degree}</h3>

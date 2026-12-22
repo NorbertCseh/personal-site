@@ -348,10 +348,22 @@ body {
   text-decoration: underline;
 }
 
+@page {
+  margin: 12mm;
+}
+
 @media print {
+  html,
+  body,
+  #app {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
   body {
     background: white;
     color: black;
+    line-height: 1.45;
   }
 
   #app {
@@ -362,15 +374,24 @@ body {
   .cv-header {
     background: white !important;
     color: black !important;
-    padding: 20px 0;
+    padding: 0 0 16px;
   }
 
   .cv-header h1 {
     color: black;
+    font-size: 32px;
+  }
+
+  .profile-img {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 12px;
   }
 
   .subtitle {
     color: #333;
+    font-size: 18px;
+    margin-bottom: 12px;
   }
 
   .contact-info a {
@@ -400,13 +421,40 @@ body {
   .cv-section {
     opacity: 1 !important;
     transform: none !important;
-    page-break-inside: avoid;
+    padding: 16px 0;
     border-bottom-color: #eee;
+  }
+
+  .cv-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .cv-section h2 {
     color: black;
     border-bottom-color: black;
+    font-size: 20px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+  }
+
+  .cv-section h3 {
+    font-size: 16px;
+  }
+
+  .experience-item {
+    margin-bottom: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .experience-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-category {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .company {

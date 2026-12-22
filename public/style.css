@@ -452,3 +452,77 @@ body {
     padding: 20px;
   }
 }
+
+/* Long-form writing pages and writing-section links */
+
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+.article h1 {
+  font-size: 36px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.article-meta {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.article h2 {
+  font-size: 24px;
+  color: var(--primary-color-text);
+  margin: 32px 0 12px;
+}
+
+.article p,
+.article li {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.article ul,
+.article ol {
+  margin: 0 0 14px 20px;
+}
+
+.article a,
+.back-link,
+.experience-item h3 a {
+  color: var(--primary-color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article a:hover,
+.back-link:hover,
+.experience-item h3 a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .article {
+    padding: 40px 20px;
+  }
+
+  .article h1 {
+    font-size: 28px;
+  }
+}
+
+@media print {
+  .back-link {
+    display: none;
+  }
+}

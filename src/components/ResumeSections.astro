@@ -69,3 +69,19 @@ const { resume } = Astro.props;
     </article>
   ))}
 </section>
+
+<section
+  class="cv-section"
+  id={resume.sections.writing.id}
+  aria-labelledby="writing-heading"
+>
+  <h2 id="writing-heading">{resume.sections.writing.title}</h2>
+  {resume.sections.writing.entries.map((entry) => (
+    <article class="experience-item">
+      <h3>
+        <a href={entry.url}>{entry.title}</a>
+      </h3>
+      <p>{entry.description}</p>
+    </article>
+  ))}
+</section>

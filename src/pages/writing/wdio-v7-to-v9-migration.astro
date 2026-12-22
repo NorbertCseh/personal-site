@@ -1,0 +1,127 @@
+---
+import CvLayout from '../../layouts/CvLayout.astro';
+import { resume } from '../../data/resume';
+
+const headline =
+  'Lessons from migrating our UI test framework from WebdriverIO v7 to v9';
+const description =
+  'What I learned leading a WebdriverIO v7 to v9 migration of a TypeScript UI automation suite: dependency risk, incremental change, and cross-browser validation in CI.';
+const siteUrl = import.meta.env.SITE ?? 'https://www.ncseh.hu';
+const articleUrl = new URL('/writing/wdio-v7-to-v9-migration', siteUrl).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline,
+  description,
+  url: articleUrl,
+  author: {
+    '@type': 'Person',
+    name: resume.name,
+    url: siteUrl,
+  },
+};
+---
+
+<CvLayout
+  title={`${headline} | ${resume.name}`}
+  description={description}
+  url={articleUrl}
+  imageAlt={resume.image.alt}
+  structuredData={structuredData}
+>
+  <div id="app">
+    <main id="main-content" tabindex="-1">
+      <article class="article">
+        <a class="back-link" href="/">
+          ← Back to CV
+        </a>
+        <h1>{headline}</h1>
+        <p class="article-meta">
+          {resume.name} · {resume.title}
+        </p>
+        <p>
+          At GoTo, our UI automation suite is written in TypeScript, runs in
+          GitHub Actions, and executes cross-browser on BrowserStack. Like many
+          long-lived frameworks, it had accumulated outdated and fragile
+          dependencies — and every one of them cost us maintenance time. I led
+          the migration from WebdriverIO v7 to v9. These are the lessons I took
+          away from it.
+        </p>
+        <h2>Why migrate at all</h2>
+        <p>
+          Frameworks age quietly. A dependency that was modern when you adopted
+          it becomes a liability a few years later: harder to get help with, and
+          one breaking change away from blocking your whole pipeline. Fragile
+          dependencies don't just annoy the framework maintainers — they turn
+          into flaky tests and slow feedback for everyone who relies on the
+          suite.
+        </p>
+        <h2>How we approached it</h2>
+        <p>
+          We treated the migration as an engineering project, not a dependency
+          bump:
+        </p>
+        <ul>
+          <li>
+            <strong>Inventory first.</strong> Know exactly what the framework
+            depends on before changing anything — including the plugins and
+            helpers that are easy to forget.
+          </li>
+          <li>
+            <strong>Migrate incrementally.</strong> Small, reviewable steps beat
+            a big-bang rewrite: each step keeps the suite understandable and the
+            failures diagnosable.
+          </li>
+          <li>
+            <strong>Validate cross-browser early.</strong> Local runs hide
+            browser-specific breakage. Running the suite on BrowserStack in CI
+            from the start surfaced issues while they were still cheap to fix.
+          </li>
+          <li>
+            <strong>Fix root causes, not symptoms.</strong> A workaround that
+            silences a failure today becomes tomorrow's flaky test.
+          </li>
+        </ul>
+        <h2>What changed</h2>
+        <p>
+          The suite ended up on a supported, modern foundation: the outdated,
+          fragile dependencies were eliminated, and maintenance overhead dropped
+          significantly. We also separated concerns — API automation got its own
+          dedicated Playwright-based repository, complementing the UI suite, so
+          each suite has a clear purpose and owner.
+        </p>
+        <h2>Lessons I'd repeat</h2>
+        <ol>
+          <li>
+            <strong>Dependencies are a liability.</strong> Every outdated
+            dependency is future maintenance debt; budget for upgrades as
+            routine work, not as emergencies.
+          </li>
+          <li>
+            <strong>Incremental beats big-bang.</strong> For framework
+            migrations, small steps keep CI meaningful and stakeholders calm.
+          </li>
+          <li>
+            <strong>Cross-browser validation belongs in CI</strong>, not in a
+            late manual pass.
+          </li>
+          <li>
+            <strong>Give each kind of testing its own home.</strong> UI and API
+            automation have different failure modes and rhythms; separate
+            repositories made both healthier.
+          </li>
+          <li>
+            <strong>Framework health is a team sport.</strong> Documentation,
+            mentoring, and shared ownership matter as much as the code itself —
+            I mentor new joiners and act as the go-to contact for our framework
+            for exactly this reason.
+          </li>
+        </ol>
+        <p>
+          If you're planning a similar migration, I'm happy to compare notes —
+          you'll find my contact links on the <a href="/">CV page</a>.
+        </p>
+      </article>
+    </main>
+  </div>
+</CvLayout>

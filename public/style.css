@@ -435,6 +435,12 @@ body {
     border-bottom: none;
   }
 
+  #about,
+  #experience {
+    break-after: page;
+    page-break-after: always;
+  }
+
   .cv-section h2 {
     color: black;
     border-bottom-color: black;

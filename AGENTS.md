@@ -16,7 +16,7 @@
 - Validate production output with `npm run build`; this runs `astro check` and `astro build`.
 - Preview the built site with `npm run preview`.
 - Format files with `npm run format` and verify formatting with `npm run format:check`.
-- There are no test or ESLint scripts. Follow the Prettier configuration in [.prettierrc](.prettierrc).
+- Tests use Node's built-in runner (`node --test`, native TypeScript on Node 24) in `test/`: data-integrity tests for `resume.ts`, smoke tests on the built `dist/` output, and print-CSS regression tests. Run everything with `npm test` (builds first); CI runs it on pull requests. There is no ESLint script. Follow the Prettier configuration in [.prettierrc](.prettierrc).
 - `@astrojs/check` is intentionally held at `^0.9.10` with an npm `overrides` pin of `@astrojs/language-server` to `2.16.16`: the newer WASM-based `@astrojs/astro2tsx` (pulled in by `@astrojs/check` 0.9.12+) fails silently on Windows. Revisit when upstream fixes it.
 - TypeScript is capped at v6 because `@astrojs/check` peer-depends on `^5.0.0 || ^6.0.0`; v7 is not supported yet.
 - On Windows with `core.autocrlf=true`, prettier's default LF line endings cause phantom "modified" files and local `format:check` failures; content diffs are empty and CI is unaffected. Do not reformat files to "fix" this.

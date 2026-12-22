@@ -22,6 +22,12 @@ export type Education = {
   period: string;
 };
 
+export type WritingEntry = {
+  title: string;
+  url: string;
+  description: string;
+};
+
 export const resume = {
   name: 'Norbert István Cseh',
   title: 'Senior Software Development Engineer in Test (SDET)',
@@ -125,6 +131,19 @@ export const resume = {
           period: '2026 – 2029 (expected)',
         },
       ] satisfies Education[],
+    },
+    writing: {
+      id: 'writing',
+      title: 'Writing',
+      entries: [
+        {
+          title:
+            'Lessons from migrating our UI test framework from WebdriverIO v7 to v9',
+          url: '/writing/wdio-v7-to-v9-migration',
+          description:
+            'Dependency risk, incremental change, and cross-browser validation — what I learned leading a framework migration.',
+        },
+      ] satisfies WritingEntry[],
     },
   },
 } as const;

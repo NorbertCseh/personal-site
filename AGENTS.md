@@ -2,7 +2,7 @@
 
 ## Project Shape
 
-- This is a single-page Astro CV site. The page entry point is [src/pages/index.astro](src/pages/index.astro).
+- This is an Astro CV site: a single-page CV plus long-form writing pages. The CV entry point is [src/pages/index.astro](src/pages/index.astro); articles live under `src/pages/writing/`.
 - CV content is centralized in [src/data/resume.ts](src/data/resume.ts). Update that data source instead of hardcoding profile, contact, experience, or skills text in components.
 - [src/layouts/CvLayout.astro](src/layouts/CvLayout.astro) owns document metadata and the global stylesheet.
 - [src/components/Header.astro](src/components/Header.astro), [src/components/ResumeSections.astro](src/components/ResumeSections.astro), and [src/components/Footer.astro](src/components/Footer.astro) render the page sections and receive the inferred `Resume` type as props.

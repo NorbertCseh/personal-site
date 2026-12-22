@@ -398,8 +398,8 @@ body {
   }
 
   .cv-section {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
     page-break-inside: avoid;
     border-bottom-color: #eee;
   }

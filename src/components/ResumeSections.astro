@@ -79,7 +79,35 @@ const { resume } = Astro.props;
   {resume.sections.writing.entries.map((entry) => (
     <article class="experience-item">
       <h3>
-        <a href={entry.url}>{entry.title}</a>
+        <a
+          href={entry.url}
+          target={entry.external ? '_blank' : undefined}
+          rel={entry.external ? 'noopener noreferrer' : undefined}
+        >
+          {entry.title}
+        </a>
+      </h3>
+      <p>{entry.description}</p>
+    </article>
+  ))}
+</section>
+
+<section
+  class="cv-section"
+  id={resume.sections.projects.id}
+  aria-labelledby="projects-heading"
+>
+  <h2 id="projects-heading">{resume.sections.projects.title}</h2>
+  {resume.sections.projects.entries.map((entry) => (
+    <article class="experience-item">
+      <h3>
+        <a
+          href={entry.url}
+          target={entry.external ? '_blank' : undefined}
+          rel={entry.external ? 'noopener noreferrer' : undefined}
+        >
+          {entry.title}
+        </a>
       </h3>
       <p>{entry.description}</p>
     </article>

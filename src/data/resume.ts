@@ -22,10 +22,11 @@ export type Education = {
   period: string;
 };
 
-export type WritingEntry = {
+export type LinkEntry = {
   title: string;
   url: string;
   description: string;
+  external: boolean;
 };
 
 export const resume = {
@@ -143,8 +144,22 @@ export const resume = {
           url: '/writing/wdio-v7-to-v9-migration',
           description:
             'Dependency risk, incremental change, and cross-browser validation — what I learned leading a framework migration.',
+          external: false,
         },
-      ] satisfies WritingEntry[],
+      ] satisfies LinkEntry[],
+    },
+    projects: {
+      id: 'projects',
+      title: 'Projects',
+      entries: [
+        {
+          title: 'flaky-test-radar',
+          url: 'https://github.com/NorbertCseh/flaky-test-radar',
+          description:
+            'Open-source CLI that ranks tests by flakiness across CI runs — Playwright JSON reports in, markdown out.',
+          external: true,
+        },
+      ] satisfies LinkEntry[],
     },
   },
 } as const;
